@@ -4,6 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import it.exolab.progetto_finale_java.models.Categoria;
 
+//@Repository
 public interface CategoriaRepository extends  JpaRepository<Categoria, Long>{
     
     // verifica se il nome della categoria passata è presente tra le categorie 
