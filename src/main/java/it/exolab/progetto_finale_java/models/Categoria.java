@@ -1,5 +1,6 @@
 package it.exolab.progetto_finale_java.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,11 +15,13 @@ public class Categoria {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private Long id;
 
-    // il valore del campo non può essere nullo, vuoto o di soli spazi
+    // NotBlank -> il valore del campo non può essere nullo, vuoto o di soli spazi
     @NotBlank(message = "il nome della categoria è obbligatorio")
     @Size(max = 50, message = "massimo 50 caratteri")
+    @Column
     private String nome;
 
     public Categoria() {}

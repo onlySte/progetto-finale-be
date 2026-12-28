@@ -1,0 +1,44 @@
+package it.exolab.progetto_finale_java.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import it.exolab.progetto_finale_java.models.Categoria;
+import it.exolab.progetto_finale_java.service.CategoriaService;
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/categorie")
+public class CategoriaController {
+    
+    @Autowired
+    private CategoriaService categoriaService;  
+
+    @GetMapping
+    public List<Categoria> cercaTutteLeCategorie(){
+        return categoriaService.cercaTutteLeCategorie();
+    }
+
+    // @RequestBody -> converte il Json che arriva da React in un oggetto
+    // @Valid       -> attiva i controlli della model (@NotBlank, @Size)
+    @PostMapping
+    public Categoria creaCategoria(@Valid @RequestBody Categoria categoria){
+        return categoriaService.creaCategoria(categoria);
+    }
+
+    // @PathVariable -> prende il valore dall'indirizzo (in questo caso ID) e lo mette nell'argometo ID. 
+    // l'indirizzo è rappresentato dalla chiamata che React effettua, e arriva al backend 
+    @PutMapping("/{id}")
+    public Categoria modificaCategoria(@PathVariable Long id, @Valid @RequestBody Categoria categoria){
+        return categoriaService.modificaCategoria(categoria, id);
+    }
+
+}

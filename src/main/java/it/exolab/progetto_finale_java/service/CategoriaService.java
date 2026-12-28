@@ -16,13 +16,13 @@ public class CategoriaService {
     @Autowired
     private CategoriaRepository categoriaRepository;
 
-    // restituisci tutte le categorie presenti
+    // Restituisci tutte le categorie presenti
     public List<Categoria> cercaTutteLeCategorie() {
         return categoriaRepository.findAll();
     }
 
 
-    // crea e salva nel database la nuova categoria
+    // Crea e Salva nel database la nuova categoria
     public Categoria creaCategoria(Categoria categoria){
         // se la categoria è presente mi fermo
         if(categoriaRepository.existsByNome(categoria.getNome())){
@@ -35,29 +35,29 @@ public class CategoriaService {
     }
 
 
-    // modifica categoria 
+    // Modifica categoria 
     public Categoria modificaCategoria(Categoria categoriaCRUD, Long id){
 
-        // andiamo alla ricerca dell oggetto con l' id che abbiamo passato
-        // .orElse(null) -> indica cosa voglio ricevere se non ho trovato nulla
-        Categoria categoria = categoriaRepository.findById(id).orElse(null);
+            // andiamo alla ricerca dell oggetto con l' id che abbiamo passato
+            // .orElse(null) -> indica cosa voglio ricevere se non ho trovato nulla
+            Categoria categoria = categoriaRepository.findById(id).orElse(null);
 
-        // se la categoria non esiste mi fermo
-        if(categoria == null){
-            throw new RisorsaNonTrovataException("categoria non trovata");
-        }
+            // se la categoria non esiste mi fermo
+            if(categoria == null){
+                throw new RisorsaNonTrovataException("categoria non trovata");
+            }
 
-        // se cerco di assegnare ad una categoria un nome già presente 
-        if(categoriaRepository.existsByNomeAndIdNot(categoriaCRUD.getNome(), id)){
-            throw new RisorsaDuplicataException("Categoria già esistente");
-        }
+            // se cerco di assegnare ad una categoria un nome già presente 
+            if(categoriaRepository.existsByNomeAndIdNot(categoriaCRUD.getNome(), id)){
+                throw new RisorsaDuplicataException("Categoria già esistente");
+            }
 
-        // se è tutto ok cambio il nome 
-        // ( quindi se la categoria esiste, e se non esiste una categoria con lo stesso nome e con id diverso )
-        categoria.setNome(categoriaCRUD.getNome());
+            // se è tutto ok cambio il nome 
+            // ( quindi se la categoria esiste, e se non esiste una categoria con lo stesso nome e con id diverso )
+            categoria.setNome(categoriaCRUD.getNome());
 
-        // salvo la modifica
-        return categoriaRepository.save(categoria);
+            // salvo la modifica
+            return categoriaRepository.save(categoria);
     }
     
 
