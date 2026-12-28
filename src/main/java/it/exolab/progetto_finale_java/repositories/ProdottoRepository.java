@@ -16,6 +16,6 @@ public interface ProdottoRepository extends JpaRepository<Prodotto, Long>{
     List<Prodotto> findByAttivoTrueAndNomeContaining(String nome);
 
     // mostra tutti i prodotti "attivi" che appartengono a questa categoria 
-    List<Prodotto> findByAttivoTrueAndCategorieId(Long id);
+    List<Prodotto> findByAttivoTrueAndCategorieId(Long categoriaId);
 
 }
