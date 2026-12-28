@@ -1,4 +1,4 @@
-package it.exolab.progetto_finale_java.service;
+package it.exolab.progetto_finale_java.services;
 
 import java.util.List;
 

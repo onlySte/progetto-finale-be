@@ -1,4 +1,4 @@
-package it.exolab.progetto_finale_java.controller;
+package it.exolab.progetto_finale_java.controllers;
 
 import java.util.List;
 
@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import it.exolab.progetto_finale_java.models.Categoria;
-import it.exolab.progetto_finale_java.service.CategoriaService;
+import it.exolab.progetto_finale_java.services.CategoriaService;
 import jakarta.validation.Valid;
 
 @RestController
