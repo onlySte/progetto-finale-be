@@ -37,6 +37,8 @@ public class Utente {
     @NotBlank(message = "la password è obbligatoria")
     @Size(min = 8, max = 72, message = "la password deve avere da 8 a 72 caratteri")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    // JsonProperty -> Dice a Spring -> la password la puoi ricevere, ma non inviare
+    // (quindi c'è nella richiesta, ma non la vedremo nella risposta), WRITE_ONLY infatti specifica solo in lettura
     private String password;
 
     private String ruolo = "CLIENTE";
