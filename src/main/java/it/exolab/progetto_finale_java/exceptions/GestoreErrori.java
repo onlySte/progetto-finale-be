@@ -1,6 +1,7 @@
 package it.exolab.progetto_finale_java.exceptions;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -24,7 +25,28 @@ public class GestoreErrori {
         return e.getMessage();
     }
 
-
-
+    @ExceptionHandler(CredenzialiNonValideException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String elementoNonValido(CredenzialiNonValideException e){
+        return e.getMessage();
+    }
     
+
+    // quando -> @Valid trova un dato sbagliato (@NotBlank, @Size, @Email...) 
+    // Spring lancia l'eccezione e chiama questo metodo, che restituisce il messaggio
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String datiNonValidi(MethodArgumentNotValidException e){
+        return e.getFieldError().getDefaultMessage();
+    }
+    
+
+    // MethodArgumentNotValidException.class : 
+    // è una classe già presente in Spring che lancia accezione quando un dato
+    // non rispetta una delle annotazioni di controllo della model (@NotBlank, @Size, @Email, @Positive ecc.)
+
+    // e.getFieldError().getDefaultMessage() :
+    // prende e ci ritorna il messaggio che abbiamo scritto nelle annotazioni  
+    // inserite nella model 
+
 }
