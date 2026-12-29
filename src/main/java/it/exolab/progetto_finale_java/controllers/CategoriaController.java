@@ -2,7 +2,6 @@ package it.exolab.progetto_finale_java.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,8 +18,13 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/categorie")
 public class CategoriaController {
     
-    @Autowired
-    private CategoriaService categoriaService;  
+    
+    private final CategoriaService categoriaService; 
+    
+    // dependency injection
+    public CategoriaController(CategoriaService categoriaService){
+        this.categoriaService = categoriaService;
+    }
 
     @GetMapping
     public List<Categoria> cercaTutteLeCategorie(){

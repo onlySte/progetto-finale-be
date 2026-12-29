@@ -2,7 +2,7 @@ package it.exolab.progetto_finale_java.services;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
+// import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import it.exolab.progetto_finale_java.exceptions.RisorsaDuplicataException;
@@ -13,8 +13,13 @@ import it.exolab.progetto_finale_java.repositories.CategoriaRepository;
 @Service
 public class CategoriaService {
 
-    @Autowired
-    private CategoriaRepository categoriaRepository;
+
+    private final CategoriaRepository categoriaRepository;
+
+    // dependency injection
+    public CategoriaService(CategoriaRepository categoriaRepository){
+        this.categoriaRepository = categoriaRepository;
+    }
 
     // Restituisci tutte le categorie presenti
     public List<Categoria> cercaTutteLeCategorie() {
