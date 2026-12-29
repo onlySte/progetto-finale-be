@@ -2,7 +2,6 @@ package it.exolab.progetto_finale_java.services;
 
 import java.util.List;
 
-// import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import it.exolab.progetto_finale_java.exceptions.RisorsaDuplicataException;
@@ -27,7 +26,7 @@ public class CategoriaService {
     }
 
 
-    // Crea e Salva nel database la nuova categoria
+    // Crea e Salva nel database la nuova categoria (ADMIN)
     public Categoria creaCategoria(Categoria categoria){
         // se la categoria è presente mi fermo
         if(categoriaRepository.existsByNome(categoria.getNome())){
@@ -40,7 +39,7 @@ public class CategoriaService {
     }
 
 
-    // Modifica categoria 
+    // Modifica categoria (ADMIN)
     public Categoria modificaCategoria(Categoria categoriaCRUD, Long id){
 
             // andiamo alla ricerca dell oggetto con l' id che abbiamo passato

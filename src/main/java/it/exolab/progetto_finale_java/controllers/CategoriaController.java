@@ -31,6 +31,7 @@ public class CategoriaController {
         return categoriaService.cercaTutteLeCategorie();
     }
 
+    // (ADMIN)
     // @RequestBody -> converte il Json che arriva da React in un oggetto
     // @Valid       -> attiva i controlli della model (@NotBlank, @Size)
     @PostMapping
@@ -38,6 +39,7 @@ public class CategoriaController {
         return categoriaService.creaCategoria(categoria);
     }
 
+    // (ADMIN)
     // @PathVariable -> prende il valore dall'indirizzo (in questo caso ID) e lo mette nell'argometo ID. 
     // l'indirizzo è rappresentato dalla chiamata che React effettua, e arriva al backend 
     @PutMapping("/{id}")
