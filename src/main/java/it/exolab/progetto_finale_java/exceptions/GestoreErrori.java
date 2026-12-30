@@ -24,13 +24,23 @@ public class GestoreErrori {
     public String elementoNonTrovato(RisorsaNonTrovataException e){
         return e.getMessage();
     }
+    
 
     @ExceptionHandler(CredenzialiNonValideException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public String elementoNonValido(CredenzialiNonValideException e){
         return e.getMessage();
     }
+
     
+    @ExceptionHandler(AccessoNegatoException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public String accessoNegato(AccessoNegatoException e){
+        return e.getMessage();
+    }
+    
+
+
 
     // quando -> @Valid trova un dato sbagliato (@NotBlank, @Size, @Email...) 
     // Spring lancia l'eccezione e chiama questo metodo, che restituisce il messaggio
