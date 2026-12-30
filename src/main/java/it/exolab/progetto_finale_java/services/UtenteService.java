@@ -44,6 +44,7 @@ public class UtenteService {
         // l'utente preso dal database
         Utente utenteDatabase = utenteRepository.findByEmail(utente.getEmail());
 
+        
     // vediamo se l'utente è diverso da "null", se non lo è abbiamo trovato un utente che ha quella email
             // il metodo matches() va a confronate la password scritta dall'utenete con quella presente nel database
             // utente.getPassword()          ->  la password scritta ora dall'utente
@@ -55,6 +56,8 @@ public class UtenteService {
         }
         */
 
+
+    // se utenteDatabase != null, vuol dire che abbiamo trovato l'utente nel database
         if(utenteDatabase == null || !(utenteDatabase.getPassword().equals(utente.getPassword()))){
             throw new CredenzialiNonValideException("credenziali sbagliate");
         }

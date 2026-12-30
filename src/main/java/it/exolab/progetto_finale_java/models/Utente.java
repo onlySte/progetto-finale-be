@@ -1,11 +1,17 @@
 package it.exolab.progetto_finale_java.models;
 
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -38,10 +44,24 @@ public class Utente {
     @Size(min = 8, max = 72, message = "la password deve avere da 8 a 72 caratteri")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     // JsonProperty -> Dice a Spring -> la password la puoi ricevere, ma non inviare
-    // (quindi c'è nella richiesta, ma non la vedremo nella risposta), WRITE_ONLY infatti specifica solo in lettura
+    // WRITE_ONLY infatti specifica solo in scrittura (nel momento in cui andiamo a creare l'utente)
+    // infatti quando, ad esempio con Postman, andremo a chiedere i dati di un utente, tra i dati la password non comparirà
     private String password;
 
     private String ruolo = "CLIENTE";
+
+
+    // @JsonIgnore dice a Spring: "quando trasformi questo oggetto in JSON, salta questo campo"
+    // cosi nel momento che viene fatto il login i "prodotti" non vengono passati, perchè non devono viaggiare insieme ai 
+    // dati dell'utente, i prodotti (wishlist) devono essere richiesti a parte quando l'utente apre quella pagina
+    @JsonIgnore
+    @ManyToMany
+    @JoinTable(
+        name = "wishlist",
+        joinColumns = @JoinColumn(name = "utente_id"),
+        inverseJoinColumns = @JoinColumn(name = "prodotto_id")
+    )
+    private List<Prodotto> wishlist;
 
 
     public Utente() {}
@@ -71,6 +91,10 @@ public class Utente {
         return ruolo;
     }
 
+    public List<Prodotto> getWishlist(){
+        return wishlist;
+    }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -95,6 +119,9 @@ public class Utente {
         this.ruolo = ruolo;
     }
 
+    public void setWishlist(List<Prodotto> wishlist){
+        this.wishlist = wishlist;
+    }
 
 
     

@@ -17,10 +17,10 @@ public class ControlloAdmin implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler){
 
 
-        // "tipo" rappresenta il tipo di metodo http (come  GET, POST, PUT)
+        // "tipo"        rappresenta il tipo di metodo http (come  GET, POST, PUT)
         String tipo = request.getMethod();
 
-        // "indirizzo" indica l'indirizzo della richiesta (come  /api/categoria)
+        // "indirizzo"   indica l'indirizzo della richiesta (come  /api/categoria)
         String indirizzo = request.getServletPath();
         
 
@@ -35,7 +35,8 @@ public class ControlloAdmin implements HandlerInterceptor {
         }
 
 
-        // prendo la sessione creata nel momento in cui viene fatto il login (UtenteController)
+        // "ho bisogno della sessione per identificare il ruolo dell'utente"
+        // la sessione viene creata nel momento in cui viene fatto il login (UtenteController)
         // bisogna fare il cast (Utente) perché la sessione restituisce un oggetto generico
         Utente utente = (Utente) request.getSession().getAttribute("utente");
 
@@ -51,6 +52,7 @@ public class ControlloAdmin implements HandlerInterceptor {
             throw new AccessoNegatoException("operazione riservata all'admin");
         }
 
+        
         // sei un admin, quindi prosegui verso il controller
         // quindi non si prosegue se il ruolo è diverso da "admin" o l'utente è "null"   (si viene bloccati prima dai messaggi di errore)
         return true;
