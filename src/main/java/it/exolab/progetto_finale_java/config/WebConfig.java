@@ -25,7 +25,8 @@ public class WebConfig implements WebMvcConfigurer{
         ControlloLogin controlloLogin = new ControlloLogin();
 
         elencoControlli.addInterceptor(controlloLogin).addPathPatterns("/api/wishlist/**");
-
+        // quando arriva una richiesta a questo indirizzo ("/api/wishlist/**"),
+        // si intromette "controlloLogin" e va a fare le sue operazioni, in questo caso controllare se l'utentee è logagto
 
     }
 

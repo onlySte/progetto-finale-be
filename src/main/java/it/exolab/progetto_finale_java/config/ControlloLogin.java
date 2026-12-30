@@ -26,6 +26,7 @@ public class ControlloLogin implements HandlerInterceptor {
 
 
         // ok se l'utente è presente 
+        // (può effettuare le operazioni come, vedere la wishlist, solo chi è loggato può vedere la sua wishlist)
         return true;
     }
 
