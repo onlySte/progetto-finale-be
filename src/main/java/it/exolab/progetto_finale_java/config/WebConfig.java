@@ -20,6 +20,13 @@ public class WebConfig implements WebMvcConfigurer{
         // addPathPatterns()                -> gli indichiamo quali indirizzi deve sorvegliare 
         // ( ** -> indicano tutto quello che viene dopo quell'indirizzo )
         elencoControlli.addInterceptor(controlloAdmin).addPathPatterns("/api/categorie/**", "/api/prodotti/**");
+
+
+        ControlloLogin controlloLogin = new ControlloLogin();
+
+        elencoControlli.addInterceptor(controlloLogin).addPathPatterns("/api/wishlist/**");
+
+
     }
 
 // a ogni richiesta verso quegli indirizzi ("/api/categorie/**", "/api/prodotti/**"), 

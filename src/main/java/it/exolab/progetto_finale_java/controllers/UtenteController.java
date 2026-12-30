@@ -20,10 +20,12 @@ public class UtenteController {
         this.utenteService = utenteService;
     }
 
+    
     @PostMapping
     public Utente registraUtente(@Valid @RequestBody Utente utente){
         return utenteService.registraUtente(utente);
     }
+
 
 
     @PostMapping("/login")
@@ -39,6 +41,7 @@ public class UtenteController {
 
         return utenteLoggato;
     }
+
 
 
     @PostMapping("/logout")
