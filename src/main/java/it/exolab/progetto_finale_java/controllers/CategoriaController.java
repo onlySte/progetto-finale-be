@@ -33,7 +33,7 @@ public class CategoriaController {
 
     // (ADMIN)
     // @RequestBody -> converte il Json che arriva da React in un oggetto
-    // @Valid       -> attiva i controlli della model (@NotBlank, @Size)
+    // @Valid       -> fa partire i controlli della model (@NotBlank, @Size)          
     @PostMapping
     public Categoria creaCategoria(@Valid @RequestBody Categoria categoria){
         return categoriaService.creaCategoria(categoria);
