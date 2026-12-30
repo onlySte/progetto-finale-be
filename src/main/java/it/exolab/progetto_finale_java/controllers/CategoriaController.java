@@ -40,7 +40,7 @@ public class CategoriaController {
     }
 
     // (ADMIN)
-    // @PathVariable -> prende il valore dall'indirizzo (in questo caso ID) e lo mette nell'argometo ID. 
+    // @PathVariable -> prende il valore dall'indirizzo (in questo caso "id") e lo mette nell'argometo "id". 
     // l'indirizzo è rappresentato dalla chiamata che React effettua, e arriva al backend 
     @PutMapping("/{id}")
     public Categoria modificaCategoria(@PathVariable Long id, @Valid @RequestBody Categoria categoria){
