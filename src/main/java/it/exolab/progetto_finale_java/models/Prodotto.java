@@ -44,7 +44,7 @@ public class Prodotto {
     @Positive(message = "la durata deve essere maggiore di zero")
     private Integer durata; 
 
-    // BigDecimal accetta anche numeri decimali 
+    // BigDecimal accetta anche numeri decimali, ed è più preciso rispetto a Double 
     @NotNull(message = "inserire il prezzo del prodotto")
     @Positive(message = "il prezzo deve essere maggiore di zero")
     private BigDecimal prezzo;

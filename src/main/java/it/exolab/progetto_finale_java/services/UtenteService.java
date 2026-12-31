@@ -57,6 +57,7 @@ public class UtenteService {
         */
 
 
+        
     // se utenteDatabase != null, vuol dire che abbiamo trovato l'utente nel database
         if(utenteDatabase == null || !(utenteDatabase.getPassword().equals(utente.getPassword()))){
             throw new CredenzialiNonValideException("credenziali sbagliate");
