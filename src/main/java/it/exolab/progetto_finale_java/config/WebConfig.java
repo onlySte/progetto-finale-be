@@ -19,12 +19,13 @@ public class WebConfig implements WebMvcConfigurer{
         // elencoControlli.addInterceptor()  ->  aggiungo controlloAdmin all'elenco dei controlli
         // addPathPatterns()                 ->  gli indichiamo quali indirizzi deve sorvegliare 
         // ( ** -> indicano tutto quello che viene dopo quell'indirizzo )
-        elencoControlli.addInterceptor(controlloAdmin).addPathPatterns("/api/categorie/**", "/api/prodotti/**",  "/api/ordini/tutti");
+        elencoControlli.addInterceptor(controlloAdmin).addPathPatterns("/api/categorie/**", "/api/prodotti/**",
+          "/api/ordini/tutti", "/api/ordini/*/stato");
 
 
         ControlloLogin controlloLogin = new ControlloLogin();
 
-        elencoControlli.addInterceptor(controlloLogin).addPathPatterns("/api/wishlist/**");
+        elencoControlli.addInterceptor(controlloLogin).addPathPatterns("/api/wishlist/**", "/api/ordini/**");
         // quando arriva una richiesta a questo indirizzo ("/api/wishlist/**"),
         // si intromette "controlloLogin" e va a fare le sue operazioni, in questo caso controllare se l'utentee è logagto
 
