@@ -16,10 +16,10 @@ public class WebConfig implements WebMvcConfigurer{
 
         ControlloAdmin controlloAdmin = new ControlloAdmin();
 
-        // elencoControlli.addInterceptor() -> aggiungo controlloAdmin all'elenco dei controlli
-        // addPathPatterns()                -> gli indichiamo quali indirizzi deve sorvegliare 
+        // elencoControlli.addInterceptor()  ->  aggiungo controlloAdmin all'elenco dei controlli
+        // addPathPatterns()                 ->  gli indichiamo quali indirizzi deve sorvegliare 
         // ( ** -> indicano tutto quello che viene dopo quell'indirizzo )
-        elencoControlli.addInterceptor(controlloAdmin).addPathPatterns("/api/categorie/**", "/api/prodotti/**");
+        elencoControlli.addInterceptor(controlloAdmin).addPathPatterns("/api/categorie/**", "/api/prodotti/**",  "/api/ordini/tutti");
 
 
         ControlloLogin controlloLogin = new ControlloLogin();
@@ -32,4 +32,11 @@ public class WebConfig implements WebMvcConfigurer{
 
 // a ogni richiesta verso quegli indirizzi ("/api/categorie/**", "/api/prodotti/**"), 
 // Spring chiama preHandle() (metodo di ControlloAdmin), prima del controller.
+
+
+// WebConfig → dove controllare: lo modifichi quando aggiungi nuovi indirizzi
+// ControlloAdmin → come controllare
+
+// WebConfig gli dice a quali porte stare.
+// ControlloAdmin è la regola che applica a quelle porte.
 }

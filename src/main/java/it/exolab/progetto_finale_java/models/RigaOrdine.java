@@ -38,8 +38,8 @@ public class RigaOrdine {
 
     @Column(name = "prezzo_unitario")
     // la classe BigDecimal ha una precisone maggiore rispetto a Double che approssima
-    // "prezzoUnitario" è necessario, perchè contiene salvato il prezzo del prodotto dell'ordine, di modo che se il prezzo del 
-    // prodotto dovesse cambiare, gli ordini già fatti mantengono il prezzo  
+    // "prezzoUnitario" è necessario, perchè contiene salvato il prezzo del prodotto dell'ordine, di modo che se il prezzo 
+    // del prodotto dovesse cambiare, gli ordini già fatti mantengono il prezzo  
     private BigDecimal prezzoUnitario;
 
 

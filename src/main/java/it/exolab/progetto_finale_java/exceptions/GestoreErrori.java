@@ -28,7 +28,7 @@ public class GestoreErrori {
 
     @ExceptionHandler(CredenzialiNonValideException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public String elementoNonValido(CredenzialiNonValideException e){
+    public String credenzialiNonValide(CredenzialiNonValideException e){
         return e.getMessage();
     }
 
@@ -39,6 +39,12 @@ public class GestoreErrori {
         return e.getMessage();
     }
     
+
+    @ExceptionHandler(OrdineNonValidoException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public String elementoNonPresente(OrdineNonValidoException e){
+        return e.getMessage();
+    }
 
 
 
